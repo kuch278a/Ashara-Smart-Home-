@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smart_life_app/core/constants/route_names.dart';
 import 'package:smart_life_app/core/theme/app_theme.dart';
+import 'package:smart_life_app/data/repositories/iot_repo_impl.dart';
+import 'package:smart_life_app/domain/models/smart_device.dart';
 import 'package:smart_life_app/presentation/providers/device_provider.dart';
 import 'package:smart_life_app/presentation/providers/home_provider.dart';
 import 'package:smart_life_app/presentation/widgets/device_card.dart';
@@ -24,7 +26,7 @@ class DashboardScreen extends ConsumerWidget {
         title: const Text('Smart Home'),
         actions: [
           IconButton(icon: const Icon(Icons.add), onPressed: () => context.go(AppRoutes.addDevice)),
-          IconButton(icon: const Icon(Icons.view_list), onPressed: () => context.go(AppRoutes.scenes)),
+          IconButton(icon: const Icon(Icons.scenes), onPressed: () => context.go(AppRoutes.scenes)),
         ],
       ),
       body: Column(

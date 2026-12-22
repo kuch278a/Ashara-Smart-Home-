@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_life_app/core/theme/app_theme.dart';
 
 class OfflineBanner extends StatelessWidget {
   final bool isOnline;
@@ -9,7 +10,7 @@ class OfflineBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     if (isOnline) return const SizedBox.shrink();
     return Container(
-      color: Colors.orange.withValues(alpha: 0.15),
+      color: Colors.orange.withValues( alpha: 0.15),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [

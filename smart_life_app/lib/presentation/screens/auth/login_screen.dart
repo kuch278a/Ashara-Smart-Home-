@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:smart_life_app/core/theme/app_theme.dart';
+import 'package:smart_life_app/core/constants/route_names.dart';
 import 'package:smart_life_app/presentation/providers/auth_provider.dart';
 
 class LoginScreen extends ConsumerWidget {
@@ -51,7 +53,7 @@ class LoginScreen extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.red.withValues(alpha: 0.1),
+                    color: Colors.red.withValues( alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(auth.error!, style: const TextStyle(color: Colors.red)),
