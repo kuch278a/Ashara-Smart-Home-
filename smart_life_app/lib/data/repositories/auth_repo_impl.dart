@@ -10,7 +10,7 @@ class AuthRepoImpl implements AuthRepository {
   Future<void> login(String email, String password) async {
     await Future.delayed(const Duration(milliseconds: 400));
     if (email.isEmpty || password.isEmpty) {
-      throw AuthFailure(message: 'Email and password are required');
+      throw const AuthFailure(message: 'Email and password are required');
     }
   }
 
@@ -18,7 +18,7 @@ class AuthRepoImpl implements AuthRepository {
   Future<void> register(String email, String password) async {
     await Future.delayed(const Duration(milliseconds: 400));
     if (email.isEmpty || password.isEmpty) {
-      throw AuthFailure(message: 'Email and password are required');
+      throw const AuthFailure(message: 'Email and password are required');
     }
   }
 

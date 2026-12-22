@@ -51,7 +51,7 @@ class IotRepoImpl implements IotRepository {
       final idx = list.indexWhere((r) => r.id == roomId);
       if (idx != -1) {
         list[idx] = list[idx].copyWith(
-          deviceIds: [...list[idx].deviceIds, d.id].toSet().toList(),
+          deviceIds: {...list[idx].deviceIds, d.id}.toList(),
         );
       }
     }
@@ -127,7 +127,7 @@ class IotRepoImpl implements IotRepository {
   @override
   Future<void> toggleDevice(String deviceId) async {
     final device = await getDevice(deviceId);
-    if (device == null) throw DeviceOfflineFailure(message: 'Device not found');
+    if (device == null) throw const DeviceOfflineFailure(message: 'Device not found');
     await setDeviceDp(deviceId, AppConstantsDp.switchCode, !device.isSwitchOn);
   }
 

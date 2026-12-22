@@ -73,8 +73,6 @@ class LocalStorage {
   }
 
   Future<void> _ensurePrefs() async {
-    if (_prefs == null) {
-      _prefs = await SharedPreferences.getInstance();
-    }
+    _prefs ??= await SharedPreferences.getInstance();
   }
 }

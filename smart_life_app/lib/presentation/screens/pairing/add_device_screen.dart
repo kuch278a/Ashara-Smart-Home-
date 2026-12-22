@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:smart_life_app/core/constants/route_names.dart';
 import 'package:smart_life_app/presentation/providers/pairing_provider.dart';
 
 class AddDeviceScreen extends StatefulWidget {
@@ -25,6 +24,7 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
     super.dispose();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Consumer(
       builder: (context, ref, child) {
@@ -32,7 +32,7 @@ class _AddDeviceScreenState extends State<AddDeviceScreen> {
         return Scaffold(
           appBar: AppBar(
             title: const Text('Add Device'),
-            leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.go(AppRoutes.dashboard)),
+            leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
           ),
           body: Column(
             children: [

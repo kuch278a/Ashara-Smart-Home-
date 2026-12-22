@@ -21,6 +21,7 @@ dependencies:
   intl: ^0.18.1
   collection: ^1.18.0
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

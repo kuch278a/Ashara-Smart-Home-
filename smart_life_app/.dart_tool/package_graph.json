@@ -15,6 +15,7 @@
         "hive",
         "hive_flutter",
         "intl",
+        "material_ui",
         "mqtt_client",
         "permission_handler",
         "shared_preferences"
@@ -1143,6 +1144,13 @@
         "ffi",
         "meta",
         "path"
+      ]
+    },
+    {
+      "name": "material_ui",
+      "version": "0.0.1",
+      "dependencies": [
+        "flutter"
       ]
     }
   ],

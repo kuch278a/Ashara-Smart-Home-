@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smart_life_app/core/constants/route_names.dart';
@@ -6,6 +6,7 @@ import 'package:smart_life_app/core/theme/app_theme.dart';
 import 'package:smart_life_app/presentation/providers/device_provider.dart';
 import 'package:smart_life_app/presentation/providers/home_provider.dart';
 import 'package:smart_life_app/presentation/widgets/device_card.dart';
+import 'package:smart_life_app/presentation/widgets/offline_banner.dart';
 import 'package:smart_life_app/presentation/widgets/room_tab_bar.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -30,6 +31,7 @@ class DashboardScreen extends ConsumerWidget {
         children: [
           if (homeState.isLoading)
             const LinearProgressIndicator(),
+          const OfflineBanner(),
           if (activeHome != null) ...[
             Padding(
               padding: const EdgeInsets.all(16),
@@ -37,12 +39,10 @@ class DashboardScreen extends ConsumerWidget {
                 children: [
                   const Text('Home', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
                   const SizedBox(width: 12),
-                  Expanded(
-                    child: RoomTabBar(
-                      rooms: activeHome.rooms,
-                      onRoomSelected: (roomId) => ref.read(homeProvider.notifier).selectRoom(roomId),
-                      selectedRoomId: homeState.selectedRoomId,
-                    ),
+                  RoomTabBar(
+                    rooms: activeHome.rooms,
+                    onRoomSelected: (roomId) => ref.read(homeProvider.notifier).selectRoom(roomId),
+                    selectedRoomId: homeState.selectedRoomId,
                   ),
                 ],
               ),

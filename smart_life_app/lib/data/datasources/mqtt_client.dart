@@ -67,7 +67,7 @@ class MqttClientWrapper {
   void _onUnsubscribed(String? topic) {}
 
   Future<void> subscribe(String topic) async {
-    await _client?.subscribe(topic, MqttQos.atLeastOnce);
+    _client?.subscribe(topic, MqttQos.atLeastOnce);
   }
 
   Future<void> unsubscribe(String topic) async {

@@ -15,40 +15,40 @@ abstract class Failure {
 
 class NetworkFailure extends Failure {
   const NetworkFailure({
-    required String message,
-    dynamic error,
-    StackTrace? stackTrace,
-  }) : super(message: message, error: error, stackTrace: stackTrace);
+    required super.message,
+    super.error,
+    super.stackTrace,
+  });
 }
 
 class DeviceOfflineFailure extends Failure {
   const DeviceOfflineFailure({
-    required String message,
-    dynamic error,
-    StackTrace? stackTrace,
-  }) : super(message: message, error: error, stackTrace: stackTrace);
+    required super.message,
+    super.error,
+    super.stackTrace,
+  });
 }
 
 class AuthFailure extends Failure {
   const AuthFailure({
-    required String message,
-    dynamic error,
-    StackTrace? stackTrace,
-  }) : super(message: message, error: error, stackTrace: stackTrace);
+    required super.message,
+    super.error,
+    super.stackTrace,
+  });
 }
 
 class PairingFailure extends Failure {
   const PairingFailure({
-    required String message,
-    dynamic error,
-    StackTrace? stackTrace,
-  }) : super(message: message, error: error, stackTrace: stackTrace);
+    required super.message,
+    super.error,
+    super.stackTrace,
+  });
 }
 
 class StorageFailure extends Failure {
   const StorageFailure({
-    required String message,
-    dynamic error,
-    StackTrace? stackTrace,
-  }) : super(message: message, error: error, stackTrace: stackTrace);
+    required super.message,
+    super.error,
+    super.stackTrace,
+  });
 }

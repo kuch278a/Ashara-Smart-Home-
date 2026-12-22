@@ -168,7 +168,7 @@ class SmartDevice {
 
   String? get mode {
     final v = dps[AppConstantsDp.modeCode];
-    return v is String ? v : (v != null ? v.toString() : null);
+    return v is String ? v : (v?.toString());
   }
 
   static DeviceType _parseType(String? category) {
