@@ -75,7 +75,7 @@ class _AddDeviceScreenState extends ConsumerState<AddDeviceScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: Colors.red.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(pairing.error!, style: const TextStyle(color: Colors.red)),

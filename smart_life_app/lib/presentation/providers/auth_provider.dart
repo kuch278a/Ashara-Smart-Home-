@@ -40,7 +40,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
   Future<void> _init() async {
     state = state.copyWith(isLoading: true);
-    final loggedIn = await _repo.isLoggedIn();
+    final loggedIn = _repo.isLoggedIn();
     state = state.copyWith(
       isLoggedIn: loggedIn,
       userId: _repo.getCurrentUserId(),

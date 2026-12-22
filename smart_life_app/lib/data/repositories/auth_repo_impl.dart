@@ -28,7 +28,7 @@ class AuthRepoImpl implements AuthRepository {
   }
 
   @override
-  Future<bool> isLoggedIn() async => userId != null && userId!.isNotEmpty;
+  bool isLoggedIn() => userId != null && userId!.isNotEmpty;
 
   @override
   String? getCurrentUserId() => userId;

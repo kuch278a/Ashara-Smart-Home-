@@ -9,7 +9,7 @@ class OfflineBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     if (isOnline) return const SizedBox.shrink();
     return Container(
-      color: Colors.orange.withOpacity( 0.15),
+      color: Colors.orange.withValues(alpha: 0.15),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [

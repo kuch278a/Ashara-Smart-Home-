@@ -43,7 +43,7 @@ class ScenesScreen extends ConsumerWidget {
           return Card(
             child: ListTile(
               leading: CircleAvatar(
-                backgroundColor: AppTheme.primary.withOpacity(0.1),
+                backgroundColor: AppTheme.primary.withValues(alpha: 0.1),
                 child: Icon(scene.icon, color: AppTheme.primary),
               ),
               title: Text(scene.name),

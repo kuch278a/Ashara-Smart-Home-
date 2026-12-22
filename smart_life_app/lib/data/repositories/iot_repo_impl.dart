@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:smart_life_app/core/errors/failures.dart';
 import 'package:smart_life_app/core/services/local_storage.dart';
 import 'package:smart_life_app/data/datasources/tuya_channel.dart';
 import 'package:smart_life_app/domain/models/home_model.dart';
+import 'package:smart_life_app/domain/models/room_model.dart';
 import 'package:smart_life_app/domain/models/smart_device.dart';
 import 'package:smart_life_app/domain/models/scene_model.dart';
 import 'package:smart_life_app/domain/repositories/iot_repository.dart';
@@ -42,13 +44,14 @@ class IotRepoImpl implements IotRepository {
 
   List<RoomModel> _mergeRooms(List<RoomModel>? existing, SmartDevice d) {
     final list = existing ?? [];
-    if (d.roomId != null && !list.any((r) => r.id == d.roomId)) {
-      list.add(RoomModel(id: d.roomId!, name: 'Room ${d.roomId!}', deviceIds: [d.id]));
-    } else if (d.roomId != null) {
-      final idx = list.indexWhere((r) => r.id == d.roomId);
+    final roomId = d.roomId;
+    if (roomId != null && !list.any((r) => r.id == roomId)) {
+      list.add(RoomModel(id: roomId, name: 'Room $roomId', deviceIds: [d.id]));
+    } else if (roomId != null) {
+      final idx = list.indexWhere((r) => r.id == roomId);
       if (idx != -1) {
         list[idx] = list[idx].copyWith(
-          deviceIds: [...list[idx].deviceIds, d.id]..toSet().toList(),
+          deviceIds: [...list[idx].deviceIds, d.id].toSet().toList(),
         );
       }
     }
@@ -203,7 +206,9 @@ class IotRepoImpl implements IotRepository {
     try {
       final raw = _storage.getString('scenes_$_cacheKey');
       if (raw == null) return [];
-      final list = (raw as List).map((e) => SceneModel.fromJson(e as Map<String, dynamic>)).toList();
+      final list = (jsonDecode(raw) as List<dynamic>)
+          .map((e) => SceneModel.fromJson(e as Map<String, dynamic>))
+          .toList();
       return list;
     } catch (e) {
       throw StorageFailure(message: 'Failed to fetch scenes: $e', error: e);
@@ -232,7 +237,7 @@ class IotRepoImpl implements IotRepository {
     final raw = _storage.getString(_cacheKey);
     if (raw == null) return [];
     try {
-      final list = (raw as List<dynamic>)
+      final list = (jsonDecode(raw) as List<dynamic>)
           .map((e) => SmartDevice.fromJson(e as Map<String, dynamic>))
           .toList();
       return list;
@@ -244,7 +249,7 @@ class IotRepoImpl implements IotRepository {
   Future<void> _cacheDevices(List<SmartDevice> devices) async {
     await _storage.setString(
       _cacheKey,
-      devices.map((d) => d.toJson()).toList(),
+      jsonEncode(devices.map((d) => d.toJson()).toList()),
     );
   }
 }

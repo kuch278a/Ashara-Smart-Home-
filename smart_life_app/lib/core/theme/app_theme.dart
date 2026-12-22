@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppTheme {
   AppTheme._();
@@ -22,7 +22,7 @@ class AppTheme {
       error: Colors.redAccent,
     ),
     scaffoldBackgroundColor: surface,
-    cardTheme: const CardTheme(
+    cardTheme: const CardThemeData(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
     ),
@@ -51,7 +51,7 @@ class AppTheme {
       error: Colors.redAccent,
     ),
     scaffoldBackgroundColor: const Color(0xFF121212),
-    cardTheme: const CardTheme(
+    cardTheme: const CardThemeData(
       elevation: 4,
       color: Color(0xFF1E1E1E),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
