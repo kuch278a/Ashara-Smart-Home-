@@ -39,10 +39,12 @@ class DashboardScreen extends ConsumerWidget {
                 children: [
                   const Text('Home', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
                   const SizedBox(width: 12),
-                  RoomTabBar(
-                    rooms: activeHome.rooms,
-                    onRoomSelected: (roomId) => ref.read(homeProvider.notifier).selectRoom(roomId),
-                    selectedRoomId: homeState.selectedRoomId,
+                  Expanded(
+                    child: RoomTabBar(
+                      rooms: activeHome.rooms,
+                      onRoomSelected: (roomId) => ref.read(homeProvider.notifier).selectRoom(roomId),
+                      selectedRoomId: homeState.selectedRoomId,
+                    ),
                   ),
                 ],
               ),
