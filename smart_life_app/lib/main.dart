@@ -30,7 +30,7 @@ class SmartLifeApp extends StatelessWidget {
 }
 
 final GoRouter _router = GoRouter(
-  initialLocation: AppRoutes.login,
+  initialLocation: AppRoutes.dashboard,
   routes: [
     GoRoute(
       path: AppRoutes.login,
