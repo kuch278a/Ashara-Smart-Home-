@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:smart_life_app/core/constants/route_names.dart';
 import 'package:smart_life_app/core/theme/app_theme.dart';
+import 'package:smart_life_app/core/constants/route_names.dart';
 import 'package:smart_life_app/presentation/screens/auth/login_screen.dart';
 import 'package:smart_life_app/presentation/screens/dashboard/dashboard_screen.dart';
 import 'package:smart_life_app/presentation/screens/device_control/light_control_sheet.dart';
@@ -42,7 +42,7 @@ final GoRouter _router = GoRouter(
     ),
     GoRoute(
       path: AppRoutes.scenes,
-      builder: (context, state) => ScenesScreen(),
+      builder: (context, state) => const ScenesScreen(),
     ),
     GoRoute(
       path: AppRoutes.addDevice,

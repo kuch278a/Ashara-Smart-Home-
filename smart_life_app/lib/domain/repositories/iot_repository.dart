@@ -2,6 +2,15 @@ import 'package:smart_life_app/domain/models/home_model.dart';
 import 'package:smart_life_app/domain/models/smart_device.dart';
 import 'package:smart_life_app/domain/models/scene_model.dart';
 
+abstract class AuthRepository {
+  Future<void> login(String email, String password);
+  Future<void> register(String email, String password);
+  Future<void> logout();
+  Future<bool> isLoggedIn();
+  String? getCurrentUserId();
+  Stream<bool> get authStateStream;
+}
+
 abstract class IotRepository {
   Future<List<HomeModel>> fetchHomes();
   Future<HomeModel> getHome(String homeId);

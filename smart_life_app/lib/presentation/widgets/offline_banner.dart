@@ -1,5 +1,4 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:smart_life_app/core/theme/app_theme.dart';
+import 'package:flutter/material.dart';
 
 class OfflineBanner extends StatelessWidget {
   final bool isOnline;

@@ -3,17 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smart_life_app/presentation/providers/pairing_provider.dart';
 
-class AddDeviceScreen extends ConsumerStatefulWidget {
+class AddDeviceScreen extends StatefulWidget {
   const AddDeviceScreen({super.key});
 
   @override
-  ConsumerState<AddDeviceScreen> createState() => _AddDeviceScreenState();
+  State<AddDeviceScreen> createState() => _AddDeviceScreenState();
 }
 
-class _AddDeviceScreenState extends ConsumerState<AddDeviceScreen> {
+class _AddDeviceScreenState extends State<AddDeviceScreen> {
   final ssidCtrl = TextEditingController();
   final passwordCtrl = TextEditingController();
   final tokenCtrl = TextEditingController();
+  int _selectedIndex = 0;
 
   @override
   void dispose() {
@@ -23,33 +24,36 @@ class _AddDeviceScreenState extends ConsumerState<AddDeviceScreen> {
     super.dispose();
   }
 
-  @override
   Widget build(BuildContext context) {
-    final pairing = ref.watch(pairingProvider);
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add Device'),
-        leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
-      ),
-      body: Column(
-        children: [
-          ToggleButtons(
-            isSelected: [pairing.selectedTab == 0, pairing.selectedTab == 1],
-            children: const [
-              Icon(Icons.wifi),
-              Icon(Icons.bluetooth),
+    return Consumer(
+      builder: (context, ref, child) {
+        final pairing = ref.watch(pairingProvider);
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Add Device'),
+            leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
+          ),
+          body: Column(
+            children: [
+              ToggleButtons(
+                isSelected: [_selectedIndex == 0, _selectedIndex == 1],
+                children: const [
+                  Icon(Icons.wifi),
+                  Icon(Icons.bluetooth),
+                ],
+                onPressed: (i) => setState(() => _selectedIndex = i),
+              ),
+              Expanded(
+                child: _selectedIndex == 0 ? _wifiForm(ref, pairing) : _bleForm(ref, pairing),
+              ),
             ],
-            onPressed: (i) => ref.read(pairingProvider.notifier).selectTab(i),
           ),
-          Expanded(
-            child: pairing.selectedTab == 0 ? _wifiForm(pairing) : _bleForm(pairing),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  Widget _wifiForm(PairingState pairing) {
+  Widget _wifiForm(WidgetRef ref, PairingState pairing) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -108,7 +112,7 @@ class _AddDeviceScreenState extends ConsumerState<AddDeviceScreen> {
     );
   }
 
-  Widget _bleForm(PairingState pairing) {
+  Widget _bleForm(WidgetRef ref, PairingState pairing) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(

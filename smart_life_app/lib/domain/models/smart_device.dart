@@ -62,7 +62,7 @@ class SmartDevice {
   factory SmartDevice.fromJson(Map<String, dynamic> json) {
     return SmartDevice(
       id: json['id'] as String,
-      name: json['name'] as String? ?? '',
+      name: (json['name'] as String?) ?? '',
       productId: json['product_id'] as String? ?? '',
       productName: json['product_name'] as String? ?? '',
       category: json['category'] as String? ?? '',
@@ -170,6 +170,7 @@ class SmartDevice {
     final v = dps[AppConstantsDp.modeCode];
     return v is String ? v : (v != null ? v.toString() : null);
   }
+
   static DeviceType _parseType(String? category) {
     switch (category) {
       case 'dj': return DeviceType.light;
