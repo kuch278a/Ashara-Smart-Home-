@@ -31,7 +31,6 @@ class DashboardScreen extends ConsumerWidget {
         children: [
           if (homeState.isLoading)
             const LinearProgressIndicator(),
-          OfflineBanner(),
           if (activeHome != null) ...[
             Padding(
               padding: const EdgeInsets.all(16),
