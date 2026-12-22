@@ -6,7 +6,6 @@ import 'package:smart_life_app/core/theme/app_theme.dart';
 import 'package:smart_life_app/presentation/providers/device_provider.dart';
 import 'package:smart_life_app/presentation/providers/home_provider.dart';
 import 'package:smart_life_app/presentation/widgets/device_card.dart';
-import 'package:smart_life_app/presentation/widgets/offline_banner.dart';
 import 'package:smart_life_app/presentation/widgets/room_tab_bar.dart';
 
 class DashboardScreen extends ConsumerWidget {
